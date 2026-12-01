@@ -8,8 +8,7 @@ $SiteServer = $Env:COMPUTERNAME
    $Appver      = "10.6.1.1"
    $PLAT        = "windows"
    $Arch        = "x64"
-   $AppDesc     = "The Nessus platform (officially known as Tenable Nessus) is a vulnerability assessment solution that enables organizations to proactively identify and fix security weaknesses or vulnerabilities across their attack surface before cyberattackers can exploit them."
-   $key         = "b274e69840623b7fad37ddd94875ae037631a5f14c86cf02fd5784b750695a29"
+   $AppDesc     = "Universal Forwarders provide reliable, secure data collection from remote sources and forward that data into $Manuj software for indexing and consolidation."
    $srvprt      = "10.133.110.12:8834"
 
 $DPGName     = "BSC_DPG"

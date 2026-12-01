@@ -16,6 +16,8 @@ $DPGName     = "BSC_DPG"
 $Purp        = "Required"
 $ConsoleFolderPath = "\Applications\Inventory and Monitoring"
 
+if (!(test-path d:\Sources\Applications\$Manu\$AppName\$AppVer)){Write-Warning "Import path not found";Break}
+
 
            $MSILocation = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\$AppVer\splunkforwarder-$AppVer-$rando-$PLAT-$arch.msi"
              $newstr    =  "msiexec.exe /i NessusAgent-$SWVersion-$Arch.msi NESSUS_GROUPS=`"$nssgrp`" NESSUS_SERVER=`"$srvprt`" NESSUS_KEY=$key /qn"

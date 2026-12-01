@@ -6,6 +6,7 @@ $SiteServer = $Env:COMPUTERNAME
    $Manu        = "Splunk
    $AppName     = "Universal Forwarder"
    $Appver      = "10.6.1.1"
+   $rando       = "b2ae2962645c"
    $PLAT        = "windows"
    $Arch        = "x64"
    $AppDesc     = "Universal Forwarders provide reliable, secure data collection from remote sources and forward that data into $Manuj software for indexing and consolidation."

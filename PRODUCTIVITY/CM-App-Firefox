@@ -56,7 +56,7 @@ If($ConsoleFolderPath) {
 
 
 
-$TargetVersion = [Version]"161.0.1.0"
+$TargetVersion = [Version]"161.0.1.3"   # 
 $Paths = @(
     "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
     "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"

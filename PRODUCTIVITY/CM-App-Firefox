@@ -53,3 +53,27 @@ If($ConsoleFolderPath) {
 
 
 #  InstalledSoftware | where Publisher == 'Mozilla'     138.0.4                \\host1014\Packages$\AppIcons             Not updated      0417 0448 0337
+
+
+
+$TargetVersion = [Version]"161.0.1.0"
+$Paths = @(
+    "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
+    "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe"
+)
+
+foreach ($Path in $Paths) {
+    if (Test-Path -Path $Path) {
+        $FileVersion = [Version](Get-Item -Path $Path).VersionInfo.FileVersion
+        
+
+        if ($FileVersion -ge $TargetVersion) {
+            Write-Output "Installed"
+            Exit 0
+        }
+    }
+}
+
+Exit 0
+
+

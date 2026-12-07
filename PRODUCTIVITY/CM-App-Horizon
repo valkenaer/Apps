@@ -3,10 +3,12 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-             $GUID            = "{85E947A4-F693-4F76-80A1-2CA134271C6B}"  
+             $GUID            = "{85E947A4-C693-2F76-80A1-2CA234271D6B}"  
              $Friendly        = "2609"
              $ExpectedVersion = "8.20.1"
-                   $Trailer   = "43782309723"
+                   $Trailer   = "47112793152"
+
+
 
 $Manu      = "Omnissa"
 $Prod      = "Horizon"

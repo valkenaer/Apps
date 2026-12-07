@@ -3,7 +3,7 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-             $GUID            = "{85E947A4-C693-2F76-80A1-2CA234271D6B}"  
+             $GUID            = "{06B89865-864E-4A0B-AADE-7455546842CD}"  
              $Friendly        = "2609"
              $ExpectedVersion = "8.20.1"
                    $Trailer   = "47112793152"

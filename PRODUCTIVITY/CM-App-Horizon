@@ -3,12 +3,10 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-             $GUID            = "{06B89865-864E-4A0B-AADE-7455546842CD}"  
-             $Friendly        = "2609"
-             $ExpectedVersion = "8.20.1"
-                   $Trailer   = "47112793152"
-
-
+                     $GUID            = "{06B89865-864E-4A0B-AADE-7455546842CD}"  
+                     $Friendly        = "2609"
+                     $ExpectedVersion = "8.20.1"
+                           $Trailer   = "47112793152"
 
 $Manu      = "Omnissa"
 $Prod      = "Horizon"
@@ -16,7 +14,6 @@ $AppName   = "Client"
 $EXELoc    = "\\$SiteServer\Sources$\Applications\$Manu\$Prod\$AppName\$ExpectedVersion"
 $ExeName   = "$Manu-$Prod-$AppName-$Friendly-$ExpectedVersion-$Trailer.exe"
 $InstStr   = "$ExeName /silent /norestart ADDLOCAL=ALL LOGINASCURRENTUSER_DISPLAY=1 LOGINASCURRENTUSER_DEFAULT=1 DESKTOP_SHORTCUT=0 STARTMENU_SHORTCUT=1 AUTO_UPDATE_ENABLED=0 KEYLOGGER_BLOCKING_ENABLED=1 SKIP_DOTNET_RUNTIME_INSTALL=1 INSTALL_ZOOM_VDI=0"
-# $InstStr   = "$ExeName /silent /norestart ADDLOCAL=ALL LOGINASCURRENTUSER_DISPLAY=1 LOGINASCURRENTUSER_DEFAULT=1 DESKTOP_SHORTCUT=0 STARTMENU_SHORTCUT=1 AUTO_UPDATE_ENABLED=0 KEYLOGGER_BLOCKING_ENABLED=1 SKIP_DOTNET_RUNTIME_INSTALL=1 VDM_SERVER=vdi2022.bsc.rijksoverheid.nl"
 $UninstStr = "MsiExec.exe /X$GUID"
 $HKLMKey   = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$GUID"
 $AppDesc   = "$Manu $Prod $AppName allows you to connect to your $Manu $Prod virtual desktop from your device of choice giving you on-the-go access from any location." 

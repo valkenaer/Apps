@@ -3,9 +3,9 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-                    $MinVer = "22182"
-                 $VerMinOne = "22110"
-                     $RDate   = "December 1st 2026" 
+                    $MinVer = "22210"
+                 $VerMinOne = "22182"
+                     $RDate   = "December 8th 2026" 
                   $REASON    = "Planned"   #  "Out of Cycle" or "Planned"
 
 

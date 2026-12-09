@@ -4,9 +4,10 @@ Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
               
            $MAJVER =  "20430"        
-                                       $MINVER =  "20264"       # 2026-11    MOD SOURCE FOLDER NAME / Monthly Enterprise Channel
+                                       $MINVER =  "20334"       # 2026-12    MOD SOURCE FOLDER NAME / Monthly Enterprise Channel
          $FRIENDLY = "2609"
-                                         $CUST = "MEC"          # MEC OR SBP
+                                        $CHAN  = "MEC"
+                                         $CUST = "DSTA"          # DSTA OR SBP
 
 $Manu = "Microsoft"
 $AppName = "365 Apps for Enterprise"
@@ -15,7 +16,7 @@ $DTName = "Office 365 Default Deployment Type"
 $ExeLocation = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\16.0.$MAJVER.$MINVER.V$FRIENDLY"
 $ExpectedVersion = "16.0.$MAJVER.$MINVER"
 $UpdateVersion = "(version $FRIENDLY)"
-$InstStr = "setup.exe /configure Config365Apps-$FRIENDLY-$CUST.xml"
+$InstStr = "setup.exe /configure Config365Apps-$FRIENDLY-$CHAN-$CUST.xml"
 $ConsoleFolderPath = "\Applications\$Manu"
 $UninstStr = "setup.exe /configure Uninstall-365Apps.xml"
 $RepStr = "`"C:\Program Files\Microsoft Office 15\ClientX64\OfficeClickToRun.exe`" scenario=Repair platform=x64 culture=nl-nl RepairType=QuickRepair DisplaylayLevel=False"

@@ -3,12 +3,12 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-   $ExpVer          = "10.0.15"
-   $GUIDRT          = "{888E927F-F300-4F16-882A-B9A04F9513FB}"                # 1ST RUN RANDOM
+   $ExpVer          = "10.0.16"
+   $GUIDRT          = "{888E947F-F320-4F16-842A-B9A04F5512FA}"                # 1ST RUN RANDOM
    $ExpectedVersion = "80.60.61788"
    $Manu            = "Microsoft"
    $AppName         = "NET Desktop Runtime"
- $AppFullName       = "$AppName $ExpVer [2026-11]"
+ $AppFullName       = "$AppName $ExpVer [2026-12]"
    $PrevVersion     = "Windows Desktop Runtime [2026-10]"
 
 

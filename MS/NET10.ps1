@@ -4,8 +4,8 @@ Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
    $ExpVer          = "10.0.16"
-   $GUIDRT          = "{888E947F-F320-4F16-842A-B9A04F5512FA}"                # 1ST RUN RANDOM
-   $ExpectedVersion = "80.60.61788"
+   $GUIDRT          = "{77C2D387-EC91-42B7-93FB-2D588B916A89}"                # 1ST RUN RANDOM
+   $ExpectedVersion = "80.64.63230"
    $Manu            = "Microsoft"
    $AppName         = "NET Desktop Runtime"
  $AppFullName       = "$AppName $ExpVer [2026-12]"

@@ -3,8 +3,8 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-           $MinVer = "22182"      # Make sure to update the PATCH= line in setup.ini in the package to represent the latest msp version
-          $AppDesc = "FULL Reader December 1st 2026 Planned Update"
+           $MinVer = "22210"      # Make sure to update the PATCH= line in setup.ini in the package to represent the latest msp version
+          $AppDesc = "FULL Reader December 8th 2026 Planned Update"
 
 $Manu = "Adobe"
 $AppName = "Acrobat Reader DC"

@@ -1,0 +1,46 @@
+Import-Module $env:SMS_ADMIN_UI_PATH.Replace("\bin\i386","\bin\configurationmanager.psd1")
+$SiteCode = Get-PSDrive -PSProvider CMSITE
+Set-Location "$($SiteCode.Name):\"
+$SiteServer = $Env:COMPUTERNAME
+       
+   $Manu            = "Microsoft"
+   $AppName         = "Cumulative Update"
+        $osbit      = "windows11.0"
+
+               $ExpectedVersion = "kb5143584" 
+
+         $arch      = "x64"
+        $ident      = "_435762a5ca9b4dacca31e05e72690ae41b3b19c0"
+
+$DetectionScript = @'
+if (Get-HotFix -Id `"$ExpectedVersion`" -ErrorAction SilentlyContinue) {
+    Write-Output "Installed"
+}
+'@
+
+   $AppDesc         = "2026-12 Cumulatieve update voor op Microsoft server operating system version 21H2 for x64 gebaseerde systemen (KB5143584)"
+   $ExeLocation     = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\$ExpectedVersion"
+   $InstStr         = "powershell.exe -ExecutionPolicy Bypass -Command `"Add-WindowsPackage -Online -PackagePath `".\$osbit-$ExpectedVersion-$arch$ident.msu`" -NoRestart -ErrorAction Stop`""
+   $UninstStr   = "powershell.exe Remove-Applications.ps1 -Recurse -Force"
+       $DevColl03     = "BSCC0750_BSCC0750"
+       $DevColl04     = "Computer All Physical (incl Spark)"
+       $DevColl05     = "BSC-P All VDI's"
+   $Purp        = "Required"
+   $ConsoleFolderPath = "\Applications\Microsoft"
+   $AppFullName = "2026-12 $AppName voor $Manu server operating system version 24h2 ($ExpectedVersion)"
+   $DPGName     = "BSC_DPG"
+
+if (!(test-path d:\Sources\Applications\$Manu\$AppName\$ExpectedVersion)){Write-Warning "Import path not found";Break}
+
+New-CMApplication -Name $AppFullName -Description $AppDesc -Publisher $Manu -SoftwareVersion $ExpectedVersion 
+Add-CMScriptDeploymentType -ContentLocation $ExeLocation -ApplicationName $AppFullname -DeploymentTypeName $AppName -InstallCommand $InstStr -UninstallCommand $UninstStr -ScriptLanguage Powershell -ScriptContent $DetectionScript -MaximumRuntimeMins 20 -InstallationBehaviorType InstallForSystem -UserInterActionMode Hidden
+Start-CMContentDistribution -ApplicationName $AppFullName -DistributionPointGroupName $DPGName
+
+# New-CMApplicationDeployment -CollectionName $DevColl03 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+# New-CMApplicationDeployment -CollectionName $DevColl04 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+
+$MoveApp = Get-CMApplication -Name $AppFullName
+
+If($ConsoleFolderPath) {
+    $MoveApp | Move-CMObject -FolderPath "$($SiteCode):\Application$($ConsoleFolderPath)"
+    }

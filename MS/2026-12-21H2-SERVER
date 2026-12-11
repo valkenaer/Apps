@@ -10,7 +10,7 @@ $SiteServer = $Env:COMPUTERNAME
                $ExpectedVersion = "kb5143580" 
 
          $arch      = "x64"
-        $ident      = "ndp481_39076c826f79cf5f914c7765254f17ee244de294"
+        $ident      = "_bb20f6fca5282bdfa7e60318a930a73da82e53e8"
 
 $DetectionScript = @'
 if (Get-HotFix -Id `"$ExpectedVersion`" -ErrorAction SilentlyContinue) {
@@ -20,8 +20,7 @@ if (Get-HotFix -Id `"$ExpectedVersion`" -ErrorAction SilentlyContinue) {
 
    $AppDesc         = "2026-12 Cumulatieve update voor op Microsoft server operating system version 24H2 for x64 gebaseerde systemen (KB5143580)"
    $ExeLocation     = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\$ExpectedVersion"
-   $InstStr         = "powershell.exe -ExecutionPolicy Bypass -Command `"Add-WindowsPackage -Online -PackagePath `".\$osbit-$ExpectedVersion-$arch-$ident.msu`" -NoRestart -ErrorAction Stop`""
-   # $InstStr         = "powershell.exe -ExecutionPolicy Bypass -Command `"Add-WindowsPackage -Online -PackagePath `".\windows11.0-kb5127694-x64-ndp481_a1a6f6d3c61e46a77278881fc5f7245bcf09ce3f.msu`" -NoRestart -ErrorAction Stop`""
+   $InstStr         = "powershell.exe -ExecutionPolicy Bypass -Command `"Add-WindowsPackage -Online -PackagePath `".\$osbit-$ExpectedVersion-$arch$ident.msu`" -NoRestart -ErrorAction Stop`""
    $UninstStr   = "powershell.exe Remove-Applications.ps1 -Recurse -Force"
        $DevColl03     = "BSCC0750_BSCC0750"
        $DevColl04     = "Computer All Physical (incl Spark)"

@@ -27,7 +27,7 @@ if (Get-HotFix -Id `"$ExpectedVersion`" -ErrorAction SilentlyContinue) {
        $DevColl05     = "BSC-P All VDI's"
    $Purp        = "Required"
    $ConsoleFolderPath = "\Applications\Microsoft"
-   $AppFullName = "2026-12 $AppName voor $Manu server operating system version 24h2 ($ExpectedVersion)"
+   $AppFullName = "2026-12 $AppName voor $Manu server operating system version 21h2 ($ExpectedVersion)"
    $DPGName     = "BSC_DPG"
 
 if (!(test-path d:\Sources\Applications\$Manu\$AppName\$ExpectedVersion)){Write-Warning "Import path not found";Break}

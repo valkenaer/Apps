@@ -1,0 +1,40 @@
+Import-Module $env:SMS_ADMIN_UI_PATH.Replace("\bin\i386","\bin\configurationmanager.psd1")
+$SiteCode = Get-PSDrive -PSProvider CMSITE
+Set-Location "$($SiteCode.Name):\"
+$SiteServer = $Env:COMPUTERNAME
+    
+    $AppVer      = "0.102"
+    $Trailer     = "3290.0"
+    $Arch        = "x64"
+
+$AppName         = "PowerToys"
+$Manu            = "Microsoft"
+$ExeLocation     = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\$AppVer""
+ $sha265         = "sha256:7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28"
+$AppDesc         = "$AppName is $Manu's s a set of free, open-source utilities designed to help power users and developers get more out of Windows."
+$Purp            = "Required"
+$DPGName         = "BSC_DPG"
+$AppFullName     = "$Manu $AppName $AppVer"
+$ConsoleFolderPath = "\Applications\Microsoft"
+
+   $DevColl01         = "BSC-P Beheer VDI's"
+   $DevColl02         = "BSC-P SOC Beheer VDI's"
+   $DevColl03         = "All Computer With Windows Server **"
+
+
+cation -Name $AppFullName -Description $AppDesc -Publisher $Manu -SoftwareVersion $ExpectedVersion 
+Add-CMMSIDeploymentType -ApplicationName $AppFullname -ContentLocation $MSILocation -InstallationBehaviorType InstallForSystem -Force -UserInterActionMode Hidden
+Start-CMContentDistribution -ApplicationName $AppFullName -DistributionPointGroupName $DPGName
+
+New-CMApplicationDeployment -CollectionName $DevColl01 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+New-CMApplicationDeployment -CollectionName $DevColl02 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+New-CMApplicationDeployment -CollectionName $DevColl03 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+
+$MoveApp = Get-CMApplication -Name $AppFullName
+
+If($ConsoleFolderPath) {
+    $MoveApp | Move-CMObject -FolderPath "$($SiteCode):\Application$($ConsoleFolderPath)"
+}
+
+
+

@@ -3,8 +3,8 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-           $ExpVer      = "162.0.1"
-       $VerMinOne       = "162.0"
+           $ExpVer      = "162.0.2"
+       $VerMinOne       = "162.0.1"
 
               $Manu = "Mozilla"
            $AppName = "Firefox"

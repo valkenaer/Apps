@@ -3,12 +3,12 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
 
-           $ExpVer      = "162.0"
-       $VerMinOne       = "161.0.1"
+           $ExpVer      = "162.0.1"
+       $VerMinOne       = "162.0"
 
               $Manu = "Mozilla"
            $AppName = "Firefox"
-            $AppDesc = "Mozilla Firefox, or simply Firefox, is a free and open-source web browser developed by the Mozilla Foundation and its subsidiary, Mozilla Corporation"
+            $AppDesc = "$Manu $AppName, or simply $AppName, is a free and open-source web browser developed by the $Manu Foundation and its subsidiary, $Manu Corporation"
        $ExeLocation = "\\$SiteServer\Sources$\Applications\$Manu\$AppName\$ExpVer"
            $InstStr = "`"Firefox Setup $ExpVer.exe`" /S /DesktopShortcut=false /MaintenanceService=false /PreventRebootRequired=true"
            $HKLMKey = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mozilla Firefox"

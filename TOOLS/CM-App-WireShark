@@ -17,7 +17,7 @@ $ConsoleFolderPath = "\Applications\Inventory and Monitoring"
 $AppFullName = "$AppName $ExpectedVersion"
 $DevColl00 = "BSCC0750_BSCC0750" 
 $DevColl01 = "BSC-P SOC Beheer VDI's" 
-$DevColl02 = "BSCC0710-tvandijk" 
+$DevColl02 = "wireshark" 
 
 $clause1 = New-CMDetectionClauseRegistryKeyValue -Hive LocalMachine -KeyName $HKLMKey -ValueName "DisplayVersion" -PropertyType String -ExpressionOperator IsEquals -ExpectedValue $ExpectedVersion -Value
 

@@ -35,7 +35,7 @@ If($ConsoleFolderPath) {
 
 <#
 
-$TargetVersion = "1.31.0"
+$TargetVersion = "2.41.0"
 $CurrentVersion = (Get-CimInstance -ClassName Win32_BIOS).SMBIOSBIOSVersion
 if ($CurrentVersion -ge $TargetVersion) { Write-Output "Installed" }
 

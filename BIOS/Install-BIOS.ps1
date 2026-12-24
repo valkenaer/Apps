@@ -1,5 +1,5 @@
 $BiosExe = "OptiPlex-7020-1.31.0-SEMB.exe"
-$BiosPWD = "DST77TSD"                         
+$BiosPWD = "PASSWORDHERE"                         
 $LogFile = "C:\Windows\Temp\DellBIOSUpdate.log"
 
 Suspend-BitLocker -MountPoint "C:" -RebootCount 1 -ErrorAction SilentlyContinue

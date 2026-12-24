@@ -4,16 +4,16 @@ Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
        
    $Manu            = "Dell"
-   $Model           = "Precision3660"
+   $Model           = "Precision3680"
    $ORD             = "BIOS"
-   $ExpectedVersion = "2.41.0"
+   $ExpectedVersion = "1.32.1"
    $AppDesc         = "This application installs the $ORD update $ExpectedVersion for $Manu $Model"
    $ExeLocation     = "\\$SiteServer\Sources$\Drivers\$Manu\$Model\$ORD\$ExpectedVersion"
    $InstStr         = "powershell.exe -ExecutionPolicy Bypass -File .\Install-BIOS.ps1"
    $UninstStr   = "powershell.exe Remove-Applications.ps1 -Recurse -Force"
        $DevColl03     = "BSCC0750_BSCC0750"
        $DevColl04     = "Computer All Physical (incl Spark)"
-       $DevColl07     = "Computer Model Precision 3660"
+       $DevColl07     = "Computer Model Precision 3680"
    $Purp        = "Required"
    $ConsoleFolderPath = "\$ORD and Drivers"
    $AppFullName = "$Manu $Model $ORD version $ExpectedVersion"
@@ -35,7 +35,7 @@ If($ConsoleFolderPath) {
 
 <#
 
-$TargetVersion = "2.41.0"
+$TargetVersion = "1.32.1"
 $CurrentVersion = (Get-CimInstance -ClassName Win32_BIOS).SMBIOSBIOSVersion
 if ($CurrentVersion -ge $TargetVersion) { Write-Output "Installed" }
 

@@ -19,6 +19,8 @@ $SiteServer = $Env:COMPUTERNAME
    $AppFullName = "$Manu $Model $ORD version $ExpectedVersion"
    $DPGName     = "BSC_DPG"
 
+  if (!(test-path d:\Sources\Drivers\$Manu\$Model\$ORD\$ExpectedVersion)){Write-Warning "Import path not found";Break} 
+
 New-CMApplication -Name $AppFullName -Description $AppDesc -Publisher $Manu -SoftwareVersion $ExpectedVersion 
 Add-CMScriptDeploymentType -ContentLocation $ExeLocation -ApplicationName $AppFullname -DeploymentTypeName $Model -InstallCommand $InstStr -UninstallCommand $UninstStr -ScriptLanguage Powershell -ScriptContent "Invoke-DummyScript -Really" -MaximumRuntimeMins 20 -InstallationBehaviorType InstallForSystem -UserInterActionMode Hidden
 Start-CMContentDistribution -ApplicationName $AppFullName -DistributionPointGroupName $DPGName

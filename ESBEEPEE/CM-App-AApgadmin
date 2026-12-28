@@ -7,17 +7,19 @@ $SiteServer = $Env:COMPUTERNAME
 
              $Manu = "The pgAdmin Development Team"
           $AppName = "pgAdmin4"
+            $Cust  = "SBP"
           $AppDesc = "Administration, development and monitoring for PostgreSQL. Desktop or server mode, on Windows, macOS, Linux and in containers. Open source, and maintained by the people who use it."
        $RunningImg = "pgadmin.exe"
-      $ExeLocation = "\\$SiteServer\Sources$\Applications\SBP\$AppName\$AppVersion"
+      $ExeLocation = "\\$SiteServer\Sources$\Applications\$Cust\$AppName\$AppVersion"
           $InstStr = "$AppName-$AppVersion-x64.exe /SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
         $UninstStr = "`"c:\Program Files\pgAdmin 4\unins000.exe`" /VERYSILENT /NORESTART"
           $HKLMKey = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\pgAdmin 4v9_is1"
-$ConsoleFolderPath = "\Applications\SBP Verzoeken"
+$ConsoleFolderPath = "\Applications\$Cust Verzoeken"
           $DevColl = "BSCC0750_BSCC0750"
       $AppFullName = "$Manu $AppName $AppVersion"
         $DPGName   = "BSC_DPG"
 
+if (!(test-path d:\Sources\Applications\$Cust\$Appname\$AppVer)){Write-Warning "Import path not found";Break}
 
 $clause1 = New-CMDetectionClauseRegistryKeyValue -Hive LocalMachine -KeyName $HKLMKey -ValueName "DisplayVersion" -PropertyType String -ExpressionOperator IsEquals -ExpectedValue $AppVersion -Value
 

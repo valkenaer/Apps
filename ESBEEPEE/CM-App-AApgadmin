@@ -3,7 +3,7 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
   
-  $AppVersion      = "9.20"       
+  $AppVersion      = "9.20"                                           #INNOINNOINNO
 
              $Manu = "The pgAdmin Development Team"
           $AppName = "pgAdmin4"

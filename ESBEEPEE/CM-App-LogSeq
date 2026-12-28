@@ -5,19 +5,20 @@ $SiteServer = $Env:COMPUTERNAME
 
             $Version = "2.0.1"              
             $GUID    =  "{8b963d14-71b6-5579-927a-616b0650a9c8}"
+                         $Cust = "SBP"
 
 $Manu              = "Logseq"
 $AppName           = "Logseq"
 $AppDesc           = "$AppName is the open toolbox for workflows that deal with lots of information: Students, Academics, Writers, Project Managers, Developers."
 $RunningImg        = "logseq.exe"
-$MSILocation       = "\\$SiteServer\Sources$\Applications\SBP\$AppName\$Version"
+$MSILocation       = "\\$SiteServer\Sources$\Applications\$Cust\$AppName\$Version"
 $InstStr           = "$AppName-win-x64-$Version-nsis.exe /S /allusers"
 $UninstStr         =     "`"C:\Program Files\$AppName\Uninstall Logseq.exe`" /allusers /S"
 $HKLMKey           = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$GUID"
 $AppFullName       = "$AppName $Version"
 $PrevVersion       = "$AppName $PrevVer"
 $DPGName           = "BSC_DPG"
-$ConsoleFolderPath = "\Applications\SBP Verzoeken"
+$ConsoleFolderPath = "\Applications\$Cust Verzoeken"
 $DevColl01         = "BSCC0750_BSCC0750"
 
 $clause1 = New-CMDetectionClauseRegistryKeyValue -Hive LocalMachine -KeyName $HKLMKey -ValueName "DisplayVersion" -PropertyType String -ExpressionOperator IsEquals -ExpectedValue $Version -Value

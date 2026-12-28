@@ -7,7 +7,7 @@ $SiteServer = $Env:COMPUTERNAME
 
              $Manu = "The pgAdmin Development Team"
           $AppName = "pgAdmin4"
-          $AppDesc = "DAX Studio is a tool to write, execute, and analyze DAX queries in Power BI Designer, Power Pivot for Excel, and Analysis Services Tabular"
+          $AppDesc = "Administration, development and monitoring for PostgreSQL. Desktop or server mode, on Windows, macOS, Linux and in containers. Open source, and maintained by the people who use it."
        $RunningImg = "pgadmin.exe"
       $ExeLocation = "\\$SiteServer\Sources$\Applications\SBP\$AppName\$AppVersion"
           $InstStr = "$AppName-$AppVersion-x64.exe /SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"

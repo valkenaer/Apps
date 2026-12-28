@@ -3,15 +3,14 @@ $SiteCode = Get-PSDrive -PSProvider CMSITE
 Set-Location "$($SiteCode.Name):\"
 $SiteServer = $Env:COMPUTERNAME
   
-  $AppVersion      = "3.4.0"        # GUID IS STILL {CE2CEA93-9DD3-4724-8FE3-FCBF0A0915C1}
-  $ExpectedVersion = "3.4.0.1135"
+  $AppVersion      = "9.20"       
 
-             $Manu = "DAX"
-          $AppName = "Studio"
+             $Manu = "The pgAdmin Development Team"
+          $AppName = "pgAdmin4"
           $AppDesc = "DAX Studio is a tool to write, execute, and analyze DAX queries in Power BI Designer, Power Pivot for Excel, and Analysis Services Tabular"
-       $RunningImg = "Daxstudio.exe"
-      $ExeLocation = "\\$SiteServer\Sources$\Applications\SBP\$Manu\$AppName\$AppVersion"
-          $InstStr = "DaxStudio-$AppVersion-setup.exe /SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+       $RunningImg = "pgadmin.exe"
+      $ExeLocation = "\\$SiteServer\Sources$\Applications\SBP\$AppName\$AppVersion"
+          $InstStr = "$AppName-$AppVersion-x64.exe /SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
         $UninstStr = "`"c:\Program Files\DAX Studio\unins000.exe`" /VERYSILENT /NORESTART"
           $HKLMKey = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{CE2CEA93-9DD3-4724-8FE3-FCBF0A0915C1}_is1"
 $ConsoleFolderPath = "\Applications\SBP Verzoeken"
@@ -20,7 +19,7 @@ $ConsoleFolderPath = "\Applications\SBP Verzoeken"
         $DPGName   = "BSC_DPG"
 
 
-$clause1 = New-CMDetectionClauseRegistryKeyValue -Hive LocalMachine -KeyName $HKLMKey -ValueName "DisplayVersion" -PropertyType String -ExpressionOperator IsEquals -ExpectedValue $ExpectedVersion -Value
+$clause1 = New-CMDetectionClauseRegistryKeyValue -Hive LocalMachine -KeyName $HKLMKey -ValueName "DisplayVersion" -PropertyType String -ExpressionOperator IsEquals -ExpectedValue $AppVersion -Value
 
 New-CMApplication -Name $AppFullName -Description $AppDesc -Publisher $Manu -SoftwareVersion $ExpectedVersion 
 Add-CMScriptDeploymentType -ContentLocation $ExeLocation -ApplicationName $AppFullname -DeploymentTypeName "Script Installer" -InstallCommand $InstStr -UninstallCommand $UninstStr -AddDetectionClause $clause1 -MaximumRuntimeMins 20 -InstallationBehaviorType InstallForSystem -UserInterActionMode Hidden

@@ -5,14 +5,15 @@ $SiteServer = $Env:COMPUTERNAME
               
                                               $Version = "2.0.0" 
 
+             $Cust = "SBP"
 $Manu = "Rijkswaterstaat"
 $AppName = "Spark"
 $AppDesc = "SPARK staat voor Strategisch Personenauto RekenKader. Het heeft als doel de toekomstige omvang en samenstelling van het autobezit in Nederland voor verschillende economische scenarios in kaart te brengen. Daarnaast biedt dit model inzicht in de effecten van beleidsmaatregelen rond autobezit en gebruik."
 $RunningProc = "spark.exe"
-$EXELocation = "\\$SiteServer\Sources$\Applications\SBP\SPARK\$Version"
+$EXELocation = "\\$SiteServer\Sources$\Applications\$Cust\SPARK\$Version"
 $InstStr = "spark.$Version.installer.exe /S /D=%ProgramFiles(x86)%\SPARK"
 $HKLMKey = "SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\SPARK $Version"
-$ConsoleFolderPath = "\Applications\SBP Verzoeken"
+$ConsoleFolderPath = "\Applications\$Cust Verzoeken"
 $UninstStr = "`"c:\Program Files (x86)\SPARK\uninstall.exe`" /S"
 $PURP = "Available"
 $DevColl = "BSCC0750_BSCC0750"

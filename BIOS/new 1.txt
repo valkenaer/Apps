@@ -1,0 +1,46 @@
+Import-Module $env:SMS_ADMIN_UI_PATH.Replace("\bin\i386","\bin\configurationmanager.psd1")
+$SiteCode = Get-PSDrive -PSProvider CMSITE
+Set-Location "$($SiteCode.Name):\"
+$SiteServer = $Env:COMPUTERNAME
+       
+   $Manu            = "Dell"
+   $App             = "Watchdog Timer Driver"
+   $ExpectedVersion = "2.0.0.1"
+   $AppDesc         = "This application installs the $Manu $Model  $ExpectedVersion"
+   $ExeLocation     = "\\$SiteServer\Sources$\Drivers\$Manu\$App\$ExpectedVersion"
+   $InstStr         = "Dell-Watchdog-Timer-Driver_KDC02_WIN64_2.0.0.1_A00.EXE /s /r /l=`"%WINDIR%\Temp\DellWatchdogTimer_2.0.0.1.log`""
+   $UninstStr   = "powershell.exe Remove-Applications.ps1 -Recurse -Force"
+       $DevColl03     = "BSCC0750_BSCC0750"
+       $DevColl04     = "Computer All Physical (incl Spark)"
+       $DevColl07     = "Computer Model Precision 3660"
+   $Purp        = "Required"
+   $ConsoleFolderPath = "\BIOS and Drivers"
+   $AppFullName = "$Manu $App $ExpectedVersion"
+   $DPGName     = "BSC_DPG"
+
+New-CMApplication -Name $AppFullName -Description $AppDesc -Publisher $Manu -SoftwareVersion $ExpectedVersion 
+Add-CMScriptDeploymentType -ContentLocation $ExeLocation -ApplicationName $AppFullname -DeploymentTypeName $Model -InstallCommand $InstStr -UninstallCommand $UninstStr -ScriptLanguage Powershell -ScriptContent "Invoke-DummyScript -Really" -MaximumRuntimeMins 20 -InstallationBehaviorType InstallForSystem -UserInterActionMode Hidden
+Start-CMContentDistribution -ApplicationName $AppFullName -DistributionPointGroupName $DPGName
+
+# New-CMApplicationDeployment -CollectionName $DevColl03 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification HideAll -AvailableDateTime (get-date) -TimeBaseOn LocalTime -Verbose
+# New-CMApplicationDeployment -CollectionName $DevColl07 -Name $AppFullName -DeployAction Install -DeployPurpose $Purp -UserNotification DisplayAll -AvailableDateTime "02/01/2027 17:00" -TimeBaseOn LocalTime -Verbose
+
+$MoveApp = Get-CMApplication -Name $AppFullName
+
+If($ConsoleFolderPath) {
+    $MoveApp | Move-CMObject -FolderPath "$($SiteCode):\Application$($ConsoleFolderPath)"
+    }
+
+
+<#
+# Because version 2.0.0.1 installs the driver (WDTKernel.sys / INF) without the legacy Microsoft Store UI app, use a PowerShell Script detection rule rather than checking Uninstall registry keys:
+
+$Driver = Get-CimInstance Win32_PnPSignedDriver | Where-Object {
+    $_.DeviceName -like "*Dell Watchdog Timer*" -or $_.InfName -like "*wdt*"
+}
+
+if ($Driver -and ([version]$Driver.DriverVersion -ge [version]"2.0.0.1")) {
+    Write-Output "Installed"
+    exit 0
+}
+#>
